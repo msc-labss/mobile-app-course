@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  A habit tracker for Android first, iOS later. Expo SDK 58, TypeScript.
+  Offline only: no account, no server, no network calls. Data stays on the phone.
+  One screen, no Expo Router, even though AGENTS.md says so.
+  Add navigation only when a spec asks for it.
+  Ask before adding a dependency. Add one with npx expo install.
+  Keep app rules (streaks, dates) in plain TypeScript files with tests, not in screens.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
