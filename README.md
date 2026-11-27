@@ -1,0 +1,47 @@
+# habits: build a mobile app with OpenSpec and an AI agent
+
+The companion repository of a free YouTube course by [MSC Labs](https://msclabs.tr/en). We build a
+small habit tracker for Android with [Expo](https://expo.dev) and TypeScript,
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) for the specs and Claude Code as the agent. Every
+decision is written down as a spec before the agent writes code.
+
+Each episode ends on a tag, so you can start from any of them:
+
+| Tag | Episode | What happens |
+|---|---|---|
+| `ep1` | [Setup](https://youtu.be/bW3eXqWYdxs) | An empty folder becomes an Expo app on the phone; OpenSpec is set up and the project context is written; the agent suggests the first change |
+
+## Run it
+
+You need Node.js 22.20 or newer and an Android emulator or phone (Android Studio sets one up).
+
+```sh
+git clone https://github.com/msc-labss/mobile-app-course habits
+cd habits
+git checkout ep1
+npm install
+npx expo run:android
+```
+
+Change `expo.android.package` in `app.json` to a name of your own before you build.
+
+## OpenSpec
+
+```sh
+npm install -g @fission-ai/openspec@latest
+```
+
+The OpenSpec skills are already in the repository (`.agents/skills/`, linked from `.claude/skills/`),
+because `openspec init` ran with `--scope project`. The project context the agent receives with every
+step is in `openspec/config.yaml`. Then, in Claude Code:
+
+```
+/openspec I want a simple habit tracker. What should the first small change be? Do not write files yet.
+```
+
+Your agent will answer differently from the one in the video; that is expected.
+
+## Licence
+
+The project started from Expo's `blank-typescript` template (MIT, © 650 Industries, Inc.; see
+`LICENSE`). Everything MSC Labs added is MIT as well.
