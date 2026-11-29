@@ -7,7 +7,7 @@
 
 ## 2. Dates
 
-- [ ] 2.1 Create `src/dates.ts` with `localDateKey(date: Date): string` returning local `YYYY-MM-DD` (zero-padded, built from `getFullYear/getMonth/getDate`, not `toISOString`); verify `src/dates.test.ts` passes, covering a single-digit month/day and a 23:59 local time staying on the same date (spec: late-night check)
+- [ ] 2.1 Create `src/dates.ts` with `localDateKey(date: Date): string` returning local `YYYY-MM-DD` (zero-padded, built from `getFullYear/getMonth/getDate`, not `toISOString`); verify `src/dates.test.ts` passes, covering a single-digit month/day, a 23:59 local time staying on the same date (spec: late-night check), and a 00:30 local time staying on the new date (spec: just-after-midnight check)
 
 ## 3. Habit rules
 

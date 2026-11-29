@@ -40,7 +40,7 @@ type AppData = {
 - `version` lets a later change migrate. *Alternative:* one AsyncStorage key per habit — more writes and no atomic save; rejected for a list this small.
 
 ### "Today" is a local date string
-`localDateKey` builds `YYYY-MM-DD` from `getFullYear/getMonth/getDate`, not `toISOString()` (which is UTC and would put a 23:59 check in Istanbul on the wrong day). Comparing strings avoids time-zone math entirely. The screen recomputes today when the app returns to the foreground (`AppState` → `active`), so a screen left open past midnight shows the new day unchecked.
+`localDateKey` builds `YYYY-MM-DD` from `getFullYear/getMonth/getDate`, not `toISOString()` (which is UTC: in Istanbul, three hours ahead, a check at 00:30 would land on the day before). Comparing strings avoids time-zone math entirely. The screen recomputes today when the app returns to the foreground (`AppState` → `active`), so a screen left open past midnight shows the new day unchecked.
 
 ### Habit ids without a new dependency
 `Date.now().toString(36) + Math.random().toString(36).slice(2, 8)`, generated in the screen and passed to `addHabit`. Ids only need to be unique on one phone. *Alternative:* `expo-crypto`'s `randomUUID` — cleaner, but another dependency that was not approved.

@@ -40,6 +40,11 @@ Tapping a habit that is already done today SHALL mark it not done for today, so 
 - **WHEN** the person checks off "Drink water"
 - **THEN** the check is recorded for 2026-11-30
 
+#### Scenario: Just-after-midnight check counts for the new date
+- **GIVEN** the phone's local time is 00:30 on 2026-12-01
+- **WHEN** the person checks off "Drink water"
+- **THEN** the check is recorded for 2026-12-01
+
 ### Requirement: Keep check-ins across restarts
 Check-ins SHALL be saved on the device only, without any network access, and SHALL be restored when the app opens. Check-ins from earlier dates SHALL be kept even though they are not shown.
 
