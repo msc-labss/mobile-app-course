@@ -10,6 +10,7 @@ Each episode ends on a tag, so you can start from any of them:
 | Tag | Episode | What happens |
 |---|---|---|
 | `ep1` | [Setup](https://youtu.be/bW3eXqWYdxs) | An empty folder becomes an Expo app on the phone; OpenSpec is set up and the project context is written; the agent suggests the first change |
+| `ep2` | [Review the plan](https://youtu.be/21YAo_X0Des) | One prompt answers the agent's question; the agent writes the OpenSpec plan for the first change, and the plan is reviewed and fixed by hand before any code |
 
 ## Run it
 
