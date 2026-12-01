@@ -28,7 +28,7 @@ Tapping a habit that is already done today SHALL mark it not done for today, so 
 - **THEN** "Drink water" shows as not done today
 
 ### Requirement: Today is the device's local calendar date
-"Today" SHALL be the current calendar date in the phone's local time zone. A check made on one date SHALL NOT count as done on any other date.
+"Today" SHALL be the current calendar date in the phone's local time zone. A check made on one date SHALL NOT count as done on any other date. A tap SHALL be recorded under the local calendar date at the moment of the tap, even if the app has been open since an earlier date.
 
 #### Scenario: A new day starts unchecked
 - **GIVEN** "Drink water" was checked off on 2026-11-30
@@ -44,6 +44,13 @@ Tapping a habit that is already done today SHALL mark it not done for today, so 
 - **GIVEN** the phone's local time is 00:30 on 2026-12-01
 - **WHEN** the person checks off "Drink water"
 - **THEN** the check is recorded for 2026-12-01
+
+#### Scenario: App left open across midnight
+- **GIVEN** the app was opened at 23:59 on 2026-11-30 and stays in the foreground
+- **AND** "Drink water" is not done on 2026-11-30 or 2026-12-01
+- **WHEN** the person checks off "Drink water" at 00:00 on 2026-12-01
+- **THEN** the check is recorded for 2026-12-01 and not for 2026-11-30
+- **AND** "Drink water" shows as done today
 
 ### Requirement: Keep check-ins across restarts
 Check-ins SHALL be saved on the device only, without any network access, and SHALL be restored when the app opens. Check-ins from earlier dates SHALL be kept even though they are not shown.
