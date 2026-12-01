@@ -35,6 +35,69 @@ Run the tests (no phone needed):
 npm test
 ```
 
+## Release build
+
+This project builds and signs the Google Play bundle locally, on your own machine. It does not use
+EAS Build or EAS Submit, whatever `AGENTS.md` says. The release is signed with your upload key, and
+Play App Signing re-signs it with Google's key. A release build without the upload key stops with an
+error. It never falls back to the debug key. Debug builds (`npx expo run:android`) need none of this.
+
+### 1. Create the upload key (once)
+
+Keep the key outside the repository and back it up. `keytool` asks for the password, so it never
+appears on a command line:
+
+```sh
+mkdir -p ~/keys && chmod 700 ~/keys
+keytool -genkeypair -v -storetype PKCS12 -keystore ~/keys/habits-upload.jks \
+  -alias habits-upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+The path and alias are suggestions; choose your own if you like. With PKCS12, the key password is the
+store password.
+
+### 2. Raise the version code
+
+Play rejects a version code it has already seen. The first upload uses `1`. Before every upload
+after that, raise `expo.android.versionCode` in `app.json` by one.
+
+### 3. Set the variables in the terminal you build in
+
+Set them in that terminal session only, never in `~/.bashrc`, `~/.profile` or
+`~/.gradle/gradle.properties`. `read -rs` keeps the passwords off the screen and out of the shell
+history:
+
+```sh
+export HABITS_UPLOAD_STORE_FILE="$HOME/keys/habits-upload.jks"
+export HABITS_UPLOAD_KEY_ALIAS=habits-upload
+read -rsp 'Store password: ' HABITS_UPLOAD_STORE_PASSWORD; echo; export HABITS_UPLOAD_STORE_PASSWORD
+read -rsp 'Key password: '   HABITS_UPLOAD_KEY_PASSWORD;   echo; export HABITS_UPLOAD_KEY_PASSWORD
+```
+
+The project only contains these names. `android/app/build.gradle` reads the values when Gradle runs,
+and they are never written to disk.
+
+### 4. Build the bundle
+
+In the same terminal:
+
+```sh
+npx expo prebuild --platform android --clean
+cd android && ./gradlew bundleRelease
+```
+
+The bundle is `android/app/build/outputs/bundle/release/app-release.aab`.
+
+### 5. Check the signature
+
+The bundle's SHA-256 fingerprint must equal your upload key's, and its owner must not be
+`CN=Android Debug`. From the project root:
+
+```sh
+keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab
+keytool -list -v -keystore "$HABITS_UPLOAD_STORE_FILE" -alias "$HABITS_UPLOAD_KEY_ALIAS"
+```
+
 ## OpenSpec
 
 ```sh
