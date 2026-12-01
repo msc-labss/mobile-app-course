@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { localDateKey } from './dates';
 import { addHabit, emptyAppData, toggleCheckIn } from './habits';
 import { currentStreak, streakLabel } from './streaks';
 
@@ -44,6 +45,13 @@ describe('currentStreak', () => {
 
     data = toggleCheckIn(data, 'id1', '2026-12-01');
     expect(currentStreak(data.checkIns.id1, '2026-12-01')).toBe(2);
+  });
+
+  it('counts a 23:59 check and a 00:30 check as two days', () => {
+    const lateNight = localDateKey(new Date(2026, 10, 30, 23, 59));
+    const justAfterMidnight = localDateKey(new Date(2026, 11, 1, 0, 30));
+    expect([lateNight, justAfterMidnight]).toEqual(['2026-11-30', '2026-12-01']);
+    expect(currentStreak([lateNight, justAfterMidnight], justAfterMidnight)).toBe(2);
   });
 
   it('counts across the autumn daylight-saving change', () => {
