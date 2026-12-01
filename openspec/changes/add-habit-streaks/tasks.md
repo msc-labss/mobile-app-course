@@ -15,14 +15,14 @@
 ## 3. Screen
 
 - [x] 3.1 In `App.tsx`, show `streakLabel(currentStreak(data.checkIns[item.id] ?? [], today))` under each habit name in a smaller grey `Text`, rendered only when not `null`; keep the row's checkbox role and tap target; verify `npx tsc --noEmit` passes
-- [ ] 3.2 Pass `extraData` to the `FlatList` so rows re-render when `data.checkIns` or `today` change; verify on the phone that tapping a habit changes its streak text straight away
+- [x] 3.2 Pass `extraData` to the `FlatList` so rows re-render when `data.checkIns` or `today` change; verify on the phone that tapping a habit changes its streak text straight away
 - [x] 3.3 Keep the screen free of rules: no date stepping, counting or pluralising in `App.tsx`, only calls to `src/`; verify by reading the file
 
 ## 4. Integration checks
 
-- [ ] 4.1 On the emulator or phone: check off "Drink water", then set the device date one day ahead and reopen; verify it shows not done today and "1 day". Check it off; verify "2 days". Uncheck it; verify "1 day"
-- [ ] 4.2 Past midnight: with "Drink water" done today, send the app to the background, move the device date to the next day, and bring the app back; verify it shows not done today and the same streak, and that checking it adds one day
-- [ ] 4.3 Move the device date two days ahead of the last check-in and bring the app back; verify no streak text shows under that habit
+- [x] 4.1 On the emulator or phone: check off "Drink water", then set the device date one day ahead and reopen; verify it shows not done today and "1 day". Check it off; verify "2 days". Uncheck it; verify "1 day"
+- [x] 4.2 Past midnight: with "Drink water" done today, send the app to the background, move the device date to the next day, and bring the app back; verify it shows not done today and the same streak, and that checking it adds one day
+- [x] 4.3 Move the device date two days ahead of the last check-in and bring the app back; verify no streak text shows under that habit
 - [x] 4.4 Verify no new dependency or stored-data change: `git diff --stat -- package.json src/storage.ts` shows nothing
 - [x] 4.5 Run `npm test` and `npx tsc --noEmit`; verify both pass (lint needs ESLint, which has its own change)
 
