@@ -13,9 +13,9 @@
 
 ## 3. Integration checks
 
-- [ ] 3.1 On the emulator or phone, reproduce the bug report: set the device time to 23:59, open the app with "Drink water" not done, keep it on screen, and check it off just after 00:00; verify it shows done today and that after a full restart it still shows done today (check-ins scenario "App left open across midnight")
-- [ ] 3.2 With "Drink water" done today and showing "N days", keep the app on screen across midnight without touching it; verify that at 00:00 it changes to not done today and still shows "N days", and that checking it off shows "N+1 days" (streaks scenario "On screen at midnight")
-- [ ] 3.3 Repeat the existing background checks (send the app to the background, move the date one day and then two days ahead, bring it back); verify the "Left open past midnight" and "Left open for two nights" scenarios still hold
+- [x] 3.1 On the emulator or phone, reproduce the bug report: set the device time to 23:59, open the app with "Drink water" not done, keep it on screen, and check it off just after 00:00; verify it shows done today and that after a full restart it still shows done today (check-ins scenario "App left open across midnight")
+- [x] 3.2 With "Drink water" done today and showing "N days", keep the app on screen across midnight without touching it; verify that at 00:00 it changes to not done today and still shows "N days", and that checking it off shows "N+1 days" (streaks scenario "On screen at midnight")
+- [x] 3.3 Repeat the existing background checks (send the app to the background, move the date one day and then two days ahead, bring it back); verify the "Left open past midnight" and "Left open for two nights" scenarios still hold
 - [x] 3.4 Verify no new dependency or stored-data change: `git diff -- src/storage.ts src/habits.ts` shows nothing, and `git diff -- package.json` shows only the `globalSetup` line from task 1.2 (no change to `dependencies` or `devDependencies`)
 - [x] 3.5 Run `npm test` and `npx tsc --noEmit`; verify both pass
 
