@@ -13,6 +13,7 @@ Each episode ends on a tag, so you can start from any of them:
 | `ep2` | [Review the plan](https://youtu.be/21YAo_X0Des) | One prompt answers the agent's question; the agent writes the OpenSpec plan for the first change, and the plan is reviewed and fixed by hand before any code |
 | `ep3` | [Apply the plan](https://youtu.be/ppbDz16kEFM) | The agent writes the code and 30 tests and stops before an unapproved install; its claims are checked, the app is checked on the emulator, and the last boxes are ticked by hand |
 | `ep4` | [Streak rules](https://youtu.be/Fz99Yns292o) | The agent lists the rules it would otherwise guess and they are decided in one prompt; its reason for Berlin-time tests is checked and one scenario gets an exact count; the scenario it left without a test is found, and the streak is checked on the emulator across date changes |
+| `ep5` | [Fix a midnight bug](https://youtu.be/TtK0g2m0u4M) | A tap at 00:00 with the app left open is saved for yesterday; the agent names the requirement it breaks and the wording that let it through, two requirements are changed as MODIFIED and nothing else is removed, the tests are found to have run in the wrong time zone and are fixed, and the same midnight is checked on the emulator |
 
 ## Run it
 
