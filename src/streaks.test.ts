@@ -4,9 +4,9 @@ import { localDateKey } from './dates';
 import { addHabit, emptyAppData, toggleCheckIn } from './habits';
 import { currentStreak, streakLabel } from './streaks';
 
-// A zone with daylight saving: Berlin moves its clocks on 2026-10-25 and
-// 2027-03-28. Streak math works on date keys, so this must not matter.
-process.env.TZ = 'Europe/Berlin';
+// Tests run in Europe/Berlin (jest.global-setup.ts), a zone with daylight
+// saving: clocks move on 2026-10-25 and 2027-03-28. Streak math works on date
+// keys, so this must not matter.
 
 describe('currentStreak', () => {
   it('counts consecutive days ending today', () => {

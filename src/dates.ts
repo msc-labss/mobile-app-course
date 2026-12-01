@@ -11,6 +11,18 @@ export function localDateKey(date: Date): string {
 }
 
 /**
+ * Milliseconds from `now` until the next local midnight (always > 0).
+ * The local constructor rolls months and years over and follows the zone's
+ * daylight-saving rules, so the wait is real elapsed time (23 h or 25 h on a
+ * change day). Where a zone skips 00:00, it lands on the first valid time,
+ * which is still the new date.
+ */
+export function msUntilNextLocalMidnight(now: Date): number {
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return next.getTime() - now.getTime();
+}
+
+/**
  * The calendar date before `key` (`YYYY-MM-DD`), as `YYYY-MM-DD`.
  * Works in UTC, which has no daylight saving, so it is a pure calendar step
  * whatever the device's zone. `Date.UTC` rolls day 0 into the previous month.

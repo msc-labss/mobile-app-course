@@ -11,10 +11,13 @@ import {
   View,
 } from 'react-native';
 
-import { localDateKey } from './src/dates';
+import { localDateKey, msUntilNextLocalMidnight } from './src/dates';
 import { addHabit, AppData, isDoneOn, toggleCheckIn } from './src/habits';
 import { loadAppData, saveAppData } from './src/storage';
 import { currentStreak, streakLabel } from './src/streaks';
+
+// Fire a little after midnight so the clock already reads the new date.
+const MIDNIGHT_MARGIN_MS = 1_000;
 
 function newHabitId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -51,6 +54,22 @@ export default function App() {
     return () => subscription.remove();
   }, []);
 
+  // Roll the screen over at local midnight while it stays in the foreground.
+  // A timer that fires early (date unchanged) re-arms itself; otherwise the
+  // new `today` re-runs this effect, which arms the next one.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const arm = () => {
+      timer = setTimeout(() => {
+        const now = localDateKey(new Date());
+        if (now === today) arm();
+        else setToday(now);
+      }, msUntilNextLocalMidnight(new Date()) + MIDNIGHT_MARGIN_MS);
+    };
+    arm();
+    return () => clearTimeout(timer);
+  }, [today]);
+
   // Toggling replaces `checkIns` but keeps `habits` (the list's data), and a
   // new day changes only `today`, so the rows need this to re-render.
   const checkIns = data?.checkIns;
@@ -76,7 +95,11 @@ export default function App() {
   function onToggle(habitId: string) {
     const current = dataRef.current;
     if (!current) return;
-    commit(toggleCheckIn(current, habitId, today));
+    // The date at the moment of the tap, not the screen's `today`, which may
+    // still be yesterday's if the app stayed open across midnight.
+    const tapDate = localDateKey(new Date());
+    if (tapDate !== today) setToday(tapDate);
+    commit(toggleCheckIn(current, habitId, tapDate));
   }
 
   if (loadFailed) {
