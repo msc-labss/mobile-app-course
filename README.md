@@ -26,6 +26,12 @@ npx expo run:android
 
 Change `expo.android.package` in `app.json` to a name of your own before you build.
 
+Run the tests (no phone needed):
+
+```sh
+npm test
+```
+
 ## OpenSpec
 
 ```sh
