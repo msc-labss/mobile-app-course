@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   AppState,
@@ -14,6 +14,7 @@ import {
 import { localDateKey } from './src/dates';
 import { addHabit, AppData, isDoneOn, toggleCheckIn } from './src/habits';
 import { loadAppData, saveAppData } from './src/storage';
+import { currentStreak, streakLabel } from './src/streaks';
 
 function newHabitId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -49,6 +50,11 @@ export default function App() {
     });
     return () => subscription.remove();
   }, []);
+
+  // Toggling replaces `checkIns` but keeps `habits` (the list's data), and a
+  // new day changes only `today`, so the rows need this to re-render.
+  const checkIns = data?.checkIns;
+  const listExtraData = useMemo(() => ({ checkIns, today }), [checkIns, today]);
 
   function commit(next: AppData) {
     dataRef.current = next;
@@ -111,12 +117,14 @@ export default function App() {
       <FlatList
         data={data.habits}
         keyExtractor={(habit) => habit.id}
+        extraData={listExtraData}
         contentContainerStyle={data.habits.length === 0 && styles.emptyList}
         ListEmptyComponent={
           <Text style={styles.emptyText}>No habits yet. Add your first one above.</Text>
         }
         renderItem={({ item }) => {
           const done = isDoneOn(data, item.id, today);
+          const streak = streakLabel(currentStreak(data.checkIns[item.id] ?? [], today));
           return (
             <Pressable
               style={styles.row}
@@ -127,7 +135,10 @@ export default function App() {
               <View style={[styles.box, done && styles.boxDone]}>
                 {done && <Text style={styles.tick}>✓</Text>}
               </View>
-              <Text style={[styles.habitName, done && styles.habitNameDone]}>{item.name}</Text>
+              <View style={styles.habitText}>
+                <Text style={[styles.habitName, done && styles.habitNameDone]}>{item.name}</Text>
+                {streak !== null && <Text style={styles.streak}>{streak}</Text>}
+              </View>
             </Pressable>
           );
         }}
@@ -211,11 +222,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
+  habitText: {
+    flexDirection: 'column',
+    flexShrink: 1,
+  },
   habitName: {
     fontSize: 16,
     flexShrink: 1,
   },
   habitNameDone: {
     color: '#666',
+  },
+  streak: {
+    fontSize: 13,
+    color: '#888',
+    marginTop: 2,
   },
 });
