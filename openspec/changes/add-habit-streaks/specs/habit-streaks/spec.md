@@ -60,9 +60,9 @@ Checking a habit off for today SHALL add today to its streak. Unchecking it SHAL
 Streak days SHALL be calendar dates in the phone's local time zone, the same dates check-ins are recorded under. Consecutive means one calendar date after another, not 24 hours apart, so a daylight-saving change SHALL NOT skip or repeat a date.
 
 #### Scenario: Late night then just after midnight
-- **GIVEN** "Drink water" was checked off at 23:59 on 2026-11-30
+- **GIVEN** "Drink water" was first checked off at 23:59 on 2026-11-30
 - **WHEN** the person checks it off again at 00:30 on 2026-12-01
-- **THEN** the streak of "Drink water" is at least 2
+- **THEN** the streak of "Drink water" is 2
 
 #### Scenario: Across a daylight-saving change
 - **GIVEN** the phone's time zone moves its clocks on 2026-10-25
